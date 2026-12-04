@@ -1,0 +1,51 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Noto Sans,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,0,0,4,14,0,2,200,200,46,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.40,0:00:05.81,Default,,0,0,0,,Every rate decision by a central bank moves your mortgage, your savings, even your job.
+Dialogue: 0,0:00:05.86,0:00:08.01,Default,,0,0,0,,But most forecasts are a black box.
+Dialogue: 0,0:00:08.06,0:00:09.71,Default,,0,0,0,,This is Macro Intelligence:
+Dialogue: 0,0:00:09.76,0:00:13.29,Default,,0,0,0,,an AI macro and rate outlook, built spec-first with Kiro.
+Dialogue: 0,0:00:14.33,0:00:18.04,Default,,0,0,0,,It forecasts the Bank of Korea's next decision as probabilities:
+Dialogue: 0,0:00:18.09,0:00:21.27,Default,,0,0,0,,cut, hold, or hike, from real data collected every day.
+Dialogue: 0,0:00:21.32,0:00:24.62,Default,,0,0,0,,Right now the model puts a hike at seventy-three percent,
+Dialogue: 0,0:00:24.67,0:00:27.74,Default,,0,0,0,,and every number on screen shows its source and date.
+Dialogue: 0,0:00:28.80,0:00:30.17,Default,,0,0,0,,The core rule is simple.
+Dialogue: 0,0:00:30.22,0:00:33.49,Default,,0,0,0,,The language model judges, but it never invents numbers.
+Dialogue: 0,0:00:33.54,0:00:38.88,Default,,0,0,0,,Six specialist agents read indicators and news, and output only a direction and a strength.
+Dialogue: 0,0:00:38.93,0:00:44.45,Default,,0,0,0,,A deterministic ordinal logit model in Python turns those signals into probabilities, and each
+Dialogue: 0,0:00:44.50,0:00:48.24,Default,,0,0,0,,run is sealed with a hash, so it cannot be quietly edited later.
+Dialogue: 0,0:00:49.30,0:00:53.44,Default,,0,0,0,,From there, it builds Base, Hawkish, Dovish and Crisis scenarios, and
+Dialogue: 0,0:00:53.49,0:00:57.75,Default,,0,0,0,,shows how each one could ripple through stocks, crypto and commodities.
+Dialogue: 0,0:00:58.80,0:01:02.12,Default,,0,0,0,,It also turns the macro picture into something personal:
+Dialogue: 0,0:01:02.17,0:01:05.20,Default,,0,0,0,,a policy diagnosis, which occupations gain or lose,
+Dialogue: 0,0:01:05.25,0:01:07.97,Default,,0,0,0,,and which household borrowing habits to avoid.
+Dialogue: 0,0:01:09.00,0:01:13.53,Default,,0,0,0,,The loan simulator converts those probabilities into a twelve month interest bill.
+Dialogue: 0,0:01:13.58,0:01:17.04,Default,,0,0,0,,It is fully deterministic, and it runs locally in your browser.
+Dialogue: 0,0:01:18.10,0:01:18.77,Default,,0,0,0,,Or just ask.
+Dialogue: 0,0:01:18.82,0:01:21.81,Default,,0,0,0,,Answers are grounded in the day's model output, and
+Dialogue: 0,0:01:21.86,0:01:24.85,Default,,0,0,0,,any answer with a number comes with evidence cards.
+Dialogue: 0,0:01:24.90,0:01:26.76,Default,,0,0,0,,No investment advice, by design.
+Dialogue: 0,0:01:27.80,0:01:29.05,Default,,0,0,0,,Trust has to be earned.
+Dialogue: 0,0:01:29.10,0:01:33.75,Default,,0,0,0,,The model is backtested on about forty-eight past rate meetings, scored with ranked
+Dialogue: 0,0:01:33.80,0:01:38.67,Default,,0,0,0,,probability and Brier skill scores, and live forecasts are frozen before each decision.
+Dialogue: 0,0:01:39.73,0:01:41.42,Default,,0,0,0,,We built it spec-first in Kiro.
+Dialogue: 0,0:01:41.47,0:01:47.33,Default,,0,0,0,,Requirements, design and tasks documents drove the whole plan, and a custom read-only spec reviewer agent
+Dialogue: 0,0:01:47.38,0:01:52.40,Default,,0,0,0,,checked the specs against mentor feedback, before a single line of the engine was written.
+Dialogue: 0,0:01:53.43,0:01:55.83,Default,,0,0,0,,The work lives in three repositories.
+Dialogue: 0,0:01:55.88,0:01:58.75,Default,,0,0,0,,Plan holds the Kiro specs and documentation.
+Dialogue: 0,0:01:58.80,0:02:01.99,Default,,0,0,0,,Core is the Python forecasting engine and API And
+Dialogue: 0,0:02:02.04,0:02:05.04,Default,,0,0,0,,demo is the React web app, deployed on Vercel.
+Dialogue: 0,0:02:06.06,0:02:07.34,Default,,0,0,0,,Macro Intelligence.
+Dialogue: 0,0:02:07.39,0:02:09.30,Default,,0,0,0,,Probabilities you can check.
+Dialogue: 0,0:02:09.35,0:02:12.03,Default,,0,0,0,,Try it live at macro-intelligence-demo.
+Dialogue: 0,0:02:12.08,0:02:12.52,Default,,0,0,0,,vercel.
+Dialogue: 0,0:02:12.57,0:02:12.80,Default,,0,0,0,,app.

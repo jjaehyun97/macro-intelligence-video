@@ -1,0 +1,23 @@
+<html><head><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:810px;overflow:hidden;background:#070b18;color:#e6e9f5;font-family:Pretendard,'Noto Sans CJK KR','Noto Sans',system-ui,sans-serif}
+body{background:radial-gradient(900px 500px at 75% -10%,rgba(124,92,255,.28),transparent 60%),radial-gradient(700px 500px at 0% 110%,rgba(255,140,50,.14),transparent 60%),#070b18}
+.fade{opacity:0;transform:translateY(18px);animation:in .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:8px 16px;border-radius:999px;border:1px solid rgba(160,140,255,.45);background:rgba(124,92,255,.14);color:#cfc6ff;font-size:20px;font-weight:600}
+.grad{background:linear-gradient(90deg,#7aa2ff,#b28dff 50%,#ff9a5a);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+h2{position:absolute;top:70px;width:100%;text-align:center;font-size:48px;font-weight:800}
+.row{position:absolute;top:200px;left:80px;right:80px;display:flex;gap:30px;align-items:stretch}
+.c{flex:1;border-radius:22px;padding:30px;background:rgba(255,255,255,.04);border:2px solid;min-height:440px}
+.ic{font-size:52px}.n{font-family:monospace;font-size:21px;white-space:nowrap;font-weight:700;margin-top:12px}.tg{font-size:22px;font-weight:700;margin:6px 0 18px}
+ul{list-style:none;font-size:21px;line-height:1.7;color:#c3cae6}li:before{content:'▸ ';color:#7b84a8}
+.ar{align-self:center;font-size:44px;color:#59618a}
+</style></head><body><h2 class="fade">One product, <span class="grad">three repositories</span></h2>
+<div class="row">
+<div class="c fade" style="animation-delay:1s;border-color:#b28dff"><div class="ic">📐</div><div class="n">macro-intelligence-plan</div><div class="tg" style="color:#b28dff">PLAN · Kiro specs & docs</div><ul><li>.kiro/specs: requirements · design · tasks</li><li>spec-reviewer custom agent</li><li>Module docs, work history</li><li>Mentor & audit materials</li></ul></div>
+<div class="ar fade" style="animation-delay:4s">→</div>
+<div class="c fade" style="animation-delay:4.4s;border-color:#5ad1a0"><div class="ic">⚙️</div><div class="n">macro-intelligence-core</div><div class="tg" style="color:#5ad1a0">CORE · Python engine</div><ul><li>Collect real data (ECOS, FRED…)</li><li>6 LLM agents → direction × strength</li><li>Ordinal logit → probabilities</li><li>Backtest, hash-frozen forecasts, FastAPI</li></ul></div>
+<div class="ar fade" style="animation-delay:7s">→</div>
+<div class="c fade" style="animation-delay:7.4s;border-color:#ff9a5a"><div class="ic">🖥️</div><div class="n">macro-intelligence-demo</div><div class="tg" style="color:#ff9a5a">DEMO · React web app</div><ul><li>13 tabs, 5 languages</li><li>Live snapshot + mock fallback</li><li>Loan simulator in-browser</li><li>Deployed on Vercel</li></ul></div>
+</div></body></html>

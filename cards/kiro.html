@@ -1,0 +1,196 @@
+<html><head><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:810px;overflow:hidden;background:#070b18;color:#e6e9f5;font-family:Pretendard,'Noto Sans CJK KR','Noto Sans',system-ui,sans-serif}
+body{background:radial-gradient(900px 500px at 75% -10%,rgba(124,92,255,.28),transparent 60%),radial-gradient(700px 500px at 0% 110%,rgba(255,140,50,.14),transparent 60%),#070b18}
+.fade{opacity:0;transform:translateY(18px);animation:in .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:8px 16px;border-radius:999px;border:1px solid rgba(160,140,255,.45);background:rgba(124,92,255,.14);color:#cfc6ff;font-size:20px;font-weight:600}
+.grad{background:linear-gradient(90deg,#7aa2ff,#b28dff 50%,#ff9a5a);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.win{position:absolute;left:70px;right:70px;top:90px;bottom:60px;border-radius:18px;background:#0d1226;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden;display:flex;flex-direction:column}
+.bar{height:44px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#11183a;border-bottom:1px solid rgba(255,255,255,.08);font-size:16px;color:#9aa3c7}
+.dot{width:12px;height:12px;border-radius:50%}
+.main{flex:1;display:flex;min-height:0}
+.tree{width:330px;padding:18px 14px;border-right:1px solid rgba(255,255,255,.08);font-family:'JetBrains Mono',monospace,'Noto Sans CJK KR';font-size:16px;line-height:2;color:#aab3d0}
+.tree .on{background:rgba(124,92,255,.22);color:#fff;border-radius:6px}
+.tree div{padding:0 8px;white-space:nowrap}
+.pane{flex:1;position:relative;overflow:hidden}
+.doc{position:absolute;inset:0;padding:24px 30px;font-family:monospace,'Noto Sans CJK KR';font-size:17px;line-height:1.65;white-space:pre-wrap;color:#cfd6f0;opacity:0;transition:opacity .6s}
+.doc.on{opacity:1}
+.doc .h{color:#b9a6ff;font-weight:700}
+.top{position:absolute;left:70px;top:26px;display:flex;gap:14px;align-items:center;font-size:28px;font-weight:700}
+.hl{background:rgba(255,154,90,.22);outline:2px solid rgba(255,154,90,.7);border-radius:4px}
+</style></head><body>
+<div class="top fade"><span class="badge">👻 Kiro</span> Spec-driven development</div>
+<div class="win fade" style="animation-delay:.3s"><div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>&nbsp; macro-intelligence-plan</div>
+<div class="main"><div class="tree">
+<div>📁 .kiro</div><div>&nbsp;&nbsp;📁 specs/macro-intelligence</div>
+<div id="t0" class="on">&nbsp;&nbsp;&nbsp;&nbsp;📄 requirements.md</div><div id="t1">&nbsp;&nbsp;&nbsp;&nbsp;📄 design.md</div><div id="t2">&nbsp;&nbsp;&nbsp;&nbsp;📄 tasks.md</div>
+<div>&nbsp;&nbsp;📁 agents</div><div id="t3">&nbsp;&nbsp;&nbsp;&nbsp;🤖 spec-reviewer.json</div>
+<div>📁 docs</div><div>📁 history</div><div>📁 mentor</div></div>
+<div class="pane">
+<div class="doc on" id="d0"><span class="h"># Requirements Document — Macro Intelligence</span>
+
+<span class="h">## Introduction</span>
+
+매크로 인텔리전스(Macro Intelligence)는 경제지표와 정책 커뮤니케이션·뉴스를 6개 전문 AI 에이전트가 교차검증해 한국은행 기준금리 등 거시경제를 '금리 경로 3구간(인하·동결·인상) 확률'과 'Crisis 국면 확률'로 예측하고, 오차 피드백 재보정 루프를 통해 지속적으로 확률 모형을 검증·보정하는 거시경제 의사결정 지원 플랫폼이다. 모두의 AI 실험실 프로젝트(AI-2026-000641, 개인 참여)로 선정되어, 목표 단계는 "배포 단계"(반응형 웹 MVP 완성 → 소규모 검증 → 이벤트 스냅샷 백테스트 및 전향적 예측 성과 공개 → 정식 배포)다.
+
+근거 문서(작업 폴더 기준):
+
+- `모두의_AI_실험실_수행계획서_Macro_Intelligence(AI-2026-000641)_최종완성본.pdf` (2026-10-19, 최종 제출본)
+- `[모두의AI실험실] 신청내역_AI-2026-000641_전재현.pdf` (Q1~Q5, 역량, 희망 멘토링)
+- `Macro Intelligence.pdf` (AWS 참조 아키텍처, 7단계 로드맵)
+- `챗지피티경제0913.txt` (아이디어 원천: 6개 축, 데이터 스키마, Surprise·Vintage, 대시보드 예시)
+- `서약서 참고.txt` (운영 기준)
+- 멘토링 1차 공유자료 3종 (`매크로인텔리전스_주요애로사항_검토및대안.md`, `희망분야별 검토 의견 및 참고자료.md`, `멘토링 진행 안내.md`)
+
+<span class="h">### MVP 범위</span>
+
+- **예측 대상**: 한국은행 기준금리 (1차 핵심 대상, 인하/동결/인상 3구간 확률 합 100% + Crisis 별도 확률), 미국 연방기금금리 및 원/달러 환율(보조 지표 참조용)
+- **예측 기간**: 1M·3M (1차 핵심 평가 지평) 및 6M·12M (참고 지평)
+- **실행 방식**: 24시간 상시 에이전트 가동이 아닌 **2계층 스케줄** 운영 — ① 일 1회 경량 수집·헬스체크(시장 종가·데이터 신선도 점검, LLM 미호출) + ② 금통위 결정일·의결문 공개일·주요 지표 발표 캘린더 기반 **'이벤트 드리븐(Event-Driven)' 에이전트 추론**(평상시에는 불변 스냅샷 캐시 서빙)
+- **산출물**: 이벤트 스냅샷 기반 반응형 웹 대시보드 1개 (예측 확률, 6대 축 근거 카드, 대출이자 변동 시뮬레이션 계산기, 스냅샷 열람 및 신뢰도 검증 화면, 5대 면책고지 상시 노출)
+- 기존 프로토타입(securefin-ai-public: FastAPI, Strands Agents SDK, MCP 서버 13종, 가드레일, Vite/React)과 워크스페이스에 기구축·인증 완료된 **7대 aitestbed 개발지원도구(`Airbyte`, `Elasticsearch/ELK`, `n8n`, `Sim AI`, `Apache Superset`, `Appsmith`, `Grafana` 클라이언트 및 FastMCP 서버)**를 전면 재사용·결합하여 구현한다.
+
+<span class="h">### MVP 범위 밖 (Post-MVP 이연)</span>
+
+- Electron 데스크톱 애플리케이션 패키징 (반응형 웹 1개로 집중하여 과제 기간 내 완성도 극대화)
+- B2B API 상품화(SLA, 상용 과금, 테넌트 격리) 및 외부 공개 유료 REST API
+- 일별 5개년 전수 백테스트 (금통위 스냅샷 24~40회 이벤트 단위 평가 및 전향적 Live 기록으로 대체)
+- 유료 구독·멤버십, 모바일 네이티브 앱, WebSocket 실시간 스트리밍
+- 1:1 맞춤형 투자자문·개인 자산 맞춤 조언, 특정 금융상품(주식·펀드·대출) 추천·비교 기능 (자본시장법·금소법 규제 준수)
+
+<span class="h">### 제약 조건</span>
+
+- 서약서 7항: AI 활용방식·도구·구현 방법·산출물 수준은 조정할 수 있으나 핵심 아이디어("6개 전문 에이전트 교차검증 + 확률 시나리오 예측")는 바꾸지 않는다.
+- 서약서 5항: 사용하는 데이터·API·모델·콘텐츠의 이용조건과 권리관계를 먼저 확인한다.
+- 1인 개발, **2026-12-12 최종 마감** (이번 주 11월 말 안에 Claude Ultra·Gemini 집중 활용으로 수집→추론→백테스트→NCP 배포→웹 연결까지 최소 MVP 전 과정을 조기 완주하고, 12월 1일~12일 기간에는 실운영 기록·L1 재보정·10~30명 사용자 검증·최종 품질 보고서 마감에 집중).
+- 인프라 및 지원도구 기본 전략: 메인 백엔드·코어 연산·DB는 **네이버 클라우드 플랫폼(NCP)**에 구축하고, 메인 LLM 추론은 모두의 AI 실험실 게이트웨이(`https://gateway.aitestbed.kr/v1`, Claude/Gemini), 실시간 웹 근거 보강(**Google Search Grounding**)은 **Google Cloud Vertex AI(`my-project-crypto-496705`)**에서 체리피킹하며, 수집·색인·오케스트레이션·실험·BI·백오피스·관제 전 계층에 **7대 aitestbed 개발지원도구(`Airbyte`·`Elastic`·`n8n`·`Sim AI`·`Superset`·`Appsmith`·`Grafana`)**를 단일 책임(SRP) 원칙으로 적극 활용한다.
+- 활동지원비 150만원: 규정 확인을 전제로 한 2-Track 집행 (Track A: 하드웨어 가능 시 맥미니 등 로컬 전처리 머신, Track B: 불가 시 클라우드 크레딧 및 API 비용 전액 전용).
+- API 키·비밀번호는 코드와 저장소에 넣지 않는다.
+
+<span class="h">### 성공 지표 (멘토링 반영 확정안)</span>
+
+| 지표 | 목표 | 비고 |
+| --- | --- | --- |
+| 이벤트 드리븐 실행 성공률 | 95% 이상 | 금통위 결정 및 주요 지표 공표 후 정상 스냅샷 생성 |
+| 예측 정확도 주지표 (RPS) | 순위확률점수(RPS) 산출 및 보고 | 금리 순서(인하&lt;동결&lt;인상) 반영 |
+| 기준선 대비 개선율 (BSS) | Brier Skill Score &gt; 0 | 직전 결정 유지(동결) 및 시장 내재 기대 대비 개선 |
+| 호출량 및 토큰 비용 절감 | 상시 가동 대비 호출량 95% 이상 절감 | 이벤트 드리븐 + 스냅샷 평가 + 캐싱 |
+| 전향적 예측(Live Track Record) | 평가 기간 도래 금통위 사전 스냅샷 동결 | 1차 신뢰성 근거로 대시보드 공개 |
+| 소규모 사용자 검증 | 10~30명 내외 (대출 차주, 기업 자금 담당자) | 핵심 과업 완료율 80% 이상 |
+| 법률·컴플라이언스 준수 | 5대 면책고지 100% 노출, AI기본법 표시 | 특정 금융상품 추천 0건 (규제 프리) |
+
+<span class="h">## Glossary</span>
+
+- **Vintage**: 특정 시점에 실제로 공개되어 있던 데이터 버전. 경제지표는 나중에 수정되므로, 백테스트는 당시 vintage만 써야 미래 정보 누출(look-ahead bias)이 없다.
+- **Surprise**: 발표값 − 시장 예상치(Consensus). 같은 발표값이라도 예상 대비 방향에 따라 시장 의미가 달라진다. 컨센서스 부재 시 공적 서베이나 자체 추세 괴리로 대체한다.
+- **RPS (Ranked Probability Score)**: 순서형 다범주 확률 예측 오차 지표. 금리처럼 [인하 &lt; 동결 &lt; 인상] 순서가 있을 때 단순 오답이 아닌 '오차의 거리'를 측정하는 핵심 주지표.
+- **Brier Score / BSS (Brier Skill Score)**: 다범주 확률 예측 오차(BS) 및 단순 기준선 대비 모델의 상대적 개선율($BSS = 1 - BS_{model} / BS_{baseline}$). 동결이 대다수인 환경에서 적중률 착시를 방지하는 대외 발표 핵심 수치.
+- **Temperature Scaling**: 소표본(24~40건)에서 파라미터 1개($T$)로 확률의 과신/과소신을 통계적으로 보정하는 정규화 기법 ($q = \mathrm{softmax}(z / T)$).
+- **Analyst Agent**: 물가·성장·고용·금융환경·대외지정학·중앙은행 6대 축을 해석하여 `Direction × Strength` 피처를 추출하는 전문 LLM 에이전트.
+- **Policy Pressure Index**: 6개 에이전트 신호를 가중 합산한 정책 압력 지수(−1 완화 ~ +1 긴축).
+- **오차 피드백 재보정 루프 (Recalibration Loop)**: 금통위 결과 확정 후 사후 오차(RPS/BSS)를 측정하여 에이전트 가중치와 보정 온도 $T$를 재조정하는 안전한 폐루프 시스템.
+- **5대 면책고지**: ① 정보 제공 목적 ② 투자·대출 권유 및 자문 아님 ③ 과거 성과가 미래 미보장 ④ 확률은 추정치로 실제와 다를 수 있음 ⑤ 최종 판단은 이용자 책임.
+
+<span class="h">## Requirements</span>
+
+<span class="h">### Requirement 1: 공식 거시 데이터 수집 (Data Engine)</span>
+
+**User Story:** 분석 담당자로서, 국내외 공식 통계와 중앙은행 일정이 발표 캘린더에 맞춰 이벤트 기반으로 자동 수집·저장되기를 원한다. 그래야 불필요한 상시 호출 없이 에이전트가 정확한 시점의 데이터로 판단할 수 있다.
+</div>
+<div class="doc" id="d2"><span class="h"># Implementation Plan — Macro Intelligence</span>
+
+`requirements.md`와 `design.md`를 구현하는 작업 목록이다. 본격 착수 시 Kiro CLI에서 `/spec macro-intelligence`(한 작업씩) 또는 `/spec run macro-intelligence`(범위 선택 실행)로 진행한다. 각 작업은 "구현 → 테스트 → 검증"이 끝나야 완료로 체크한다.
+
+<span class="h">## 일정 개요 및 마일스톤 (2026-12-12 최종 마감 · 이번 주 MVP 조기 완주 17일 스프린트)</span>
+
+최종 마감일(**2026-12-12**, 잔여 약 17일)과 연내 마지막 금통위(11월 말)에 맞추어, **Sprint 1(이번 주 11/25~11/30, 6일) 안에 Claude Ultra·Gemini 병렬 투입으로 수집→추론→백테스트→NCP 배포→웹 연결까지 최소 MVP 전 과정(`M0`~`M4`)을 조기 완주**하고, **Sprint 2(12/01~12/12, 12일)**는 실운영 Live 검증·L1 재보정·10~30명 사용자 검증·최종 보고서 마감(`M5`)에 전념한다.
+
+| 구간 / 일자 | 단계 | 마일스톤 및 완료 판정 기준 |
+| --- | --- | --- |
+| **Sprint 1 · D1 (11/25~11/26)** | `0.1` 금통위 Live 선동결 + `1` 기반·7대 도구 부트스트랩(`1.1a`) + `1.4a`(완료) + `2` 수집(Airbyte/Python)·SQLite·Elastic 색인 | **M0·M1**: 11월 말 금통위 T-1 스냅샷 동결 기록 + 7대 aitestbed 도구 연결 검증 + ECOS·FRED·의결문(Elastic/FTS5) 수집 완료 |
+| **Sprint 1 · D2~D3 (11/27~11/28)** | `3` 결정론 연산 + `4` 6대 에이전트(`aitestbed` + `Sim AI` 비교 실험) + `5` 교차검증 + `6` 순서형 로지스틱·LOO 보정·2축 투영 | **M2**: 6대 `AgentSignal` 추출 + Grounding/뉴스 교차검증 + 3구간·Crisis 확률 산출 및 LOO Temperature Scaling 완료 |
+| **Sprint 1 · D4 (11/29)** | `7` 금통위 스냅샷(24~40회) 백테스트 &amp; 4층 지표 + `7.4a` **Superset BI 대시보드** + 자체점검표 1차 | **M3**: 스냅샷 백테스트 리포트 v1 및 Superset 4층 지표·감리 품질 대시보드 완성(RPS, B1·B2 대비 BSS·부트스트랩 신뢰구간 공개) |
+| **Sprint 1 · D5 (11/30)** | `8.1~8.3` 핵심 API·`n8n` 경보 + `11.4n` **NCP 배포·Grafana 관제** + `11.4a` **Appsmith 백오피스** + `9.1~9.8` 웹 MVP 연결 | **M4 (이번 주 완주 목표)**: NCP 실서버 + Vercel 대국민 웹 + Appsmith 운영자 콘솔 + Grafana/n8n 관제·알림 End-to-End 가동 |
+| **Sprint 2 · W2 (12/01~12/05)** | `10` 비용 계측·캐시·L1 재보정(`w_i`, `T`) + `11.1~11.6` 보안 레드팀·백업 복원 리허설 (+ 여유 시 Should 탭) | 11월 금통위 결과 대조 L1 재보정(Appsmith 승인·포인터 반영) 실증, 인젝션·PII·권유 차단·레이트리밋 전수 통과 |
+| **Sprint 2 · W3 (12/06~12/12 마감)** | `12.1~12.4` 소규모 사용자 검증(10~30명) + 피드백 반영 + `Sim AI` 독립 Judge 검증 + 감리 자체점검표 2차·최종 보고서 | **M5 (12/12 최종 마감)**: 과업 완료율 80%+ 달성, 7대 도구 통합 운영 증빙·백테스트·품질 감리 보고서 최종 완료 |
+
+- **인프라 및 7대 개발지원도구 확정안 (구성 N)**: 메인 백엔드·코어 수식·DB(`SQLite WAL + NCP Object Storage 백업`)는 **네이버 클라우드 플랫폼(NCP)**에 배포하고, 에이전트 추론은 **`aitestbed` 게이트웨이**, 실시간 웹 검색 근거는 **GCP Vertex AI(`4.68s` Keyless WIF 브리지 완료)**에서 체리피킹하며, 수집(`Airbyte`)·문서/감사 색인(`Elasticsearch/ELK`)·2계층 스케줄/경보(`n8n`)·에이전트 A/B 실험 및 독립 Judge(`Sim AI`)·백테스트/품질 BI(`Superset`)·운영자 어드민(`Appsmith`)·실시간 관제(`Grafana`)에 **기연동된 7대 aitestbed 개발지원도구를 전면 활용**한다.
+- **Post-MVP 공식 이연**: Electron 데스크톱 앱 패키징, 외부 서드파티용 유료 B2B Public API 포털, AWS/GCP 전면 IaC 마이그레이션, 일별 5개년 전수 백테스트, 50~100명 대규모 CBT, RSI L2~L5 무인 자동화는 본 과제 범위(12/12 마감)에서 제외하고 Post-MVP로 공식 이연한다.
+
+<span class="h">## 범위 우선순위 (요구사항 36개 전체 매핑 · 12월 12일 마감 기준)</span>
+
+데모 단계에서 확장된 **전체 요구사항 36개(Requirement 1~36)**를 논문의 성과 관점 "실현성(3-1)"과 **이번 주 MVP 완주 → 12월 12일 마감** 일정에 맞춰 4단계로 구분한다. 데모 화면은 모두 유지하되, 실데이터 백엔드 연결은 반드시 Must(M0~M4) 완주 후에만 다음 단계로 넘어간다.
+
+| 구분 | 범위 | 요구사항 |
+| --- | --- | --- |
+| **Must (이번 주 M0~M4 구현 + 12/12 M5 검증)** | 한국은행 기준금리 수직 슬라이스(구성 N + 7대 aitestbed 도구 통합): 11월 금통위 Live 스냅샷 선동결 → 수집(`Airbyte`/Python)·vintage 큐레이션 → 결정론 연산 → 의결문 `Elastic`/FTS5 색인·`aitestbed` 6대 에이전트·`Sim AI` 비교/Judge·**GCP Vertex Search Grounding(완료)**·교차검증 → 순서형 로지스틱·LOO 보정·2축 투영 → 4층 백테스트·`Superset` BI → **NCP 실서버 배포**·`n8n` 스케줄/경보·`Grafana` 관제·`Appsmith` 운영자 콘솔·핵심 웹 MVP·BYOK 세션 보안 → L1 재보정·10~30명 검증·감리 대응 | 1~13, 14(14.1~14.5), 15, 16, 17(10~30명), 18, 23(구성 N + 23.1~23.8), 25(25.1~25.2, 25.4 L1), 27.8, 31, 32(웹·질의 보호), 33, 34, **36(36.1~36.8)** |
+| **Should (12/01~12/05 여유 시)** | Fed·원/달러 보조 대상, 정책 진단·직업군·가계 행동(한국), 자산시장 영향(기본 9종), 모델 변경 이력 화면 | 19~21, 24, 25.6 |
+| **Could (Post-MVP 1차)** | Deep Research 자동화, AWS/GCP 전면 전환(구성 A~D), 관심 자산 실시세·계정 보호, 전세계 리포트 서버 PDF, 테마 자동 검사, RSI L2~L5 승인 루프, 서드파티 Public API 키 포털 | 22, 25.3, 25.5, 26, 29, 30, 32.3, 35 |
+| **Later (정식 오픈 이후)** | 다국가 실데이터(미·일·유로존·중국 → 신흥국), 본문 다국어 생성 | 27(27.1~27.7), 28 |
+
+- 원칙: 아래 단계(Should 이하)를 시작하기 전에 **Must의 M3 백테스트 리포트(RPS·BSS)**와 **M4 핵심 웹 MVP**가 먼저 완주되어야 한다. 검증되지 않은 예측 위에 부가 해석·조언 기능을 쌓지 않는다.
+- Should·Could·Later 미연결 화면은 데모의 예시 데이터와 `data_source: mock`("예시 데이터") 배지를 상시 표시한다(요구사항 27.8).
+
+<span class="h">## 구현 작업</span>
+
+- [ ] 0. [긴급 · 11월 말 금통위 T-1] 전향적(Live) 예측 스냅샷 1호 선(先)동결
+  - [x] 0.1 2026년 마지막 금통위 본회의 직전(T-1) 사전 예측 스냅샷 동결 기록 (체크포인트 M0)
+    - 전체 웹 배포 전이라도 현재 확보된 공식 통계(ECOS·FRED 최신 발표치)와 프롬프트·결정론 집계 스크립트로 금통위 T-1 기준 3구간 확률·Crisis 확률을 산출한다.
+    - 예측 생성 시각(UTC), 입력 데이터 원본 JSON 및 SHA-256 해시, 모델·프롬프트 버전을 append-only 저장소(및 Git 태그/커밋)에 사후 수정 불가능한 형태로 동결 기록한다.
+    - **진행 상태(2026-11-25 06:54 KST)**: 로컬 동결 완료 — `docs/live-track-record/snap_BOK_20261126.json`(`macro/live_snapshot.py`, 문서 `docs/macro/README.md`). 확률 모형은 백테스트 전이라 사전 계수(`prior_ord_logit@v0-uncalibrated`)로 기록했다. 원격 push 완료(`origin/main` 커밋 `fe05775`, 2026-11-25 07:04 KST) — 금통위 발표 전 사전 기록으로 증빙된다.
+    - **발견 사항**: 같은 입력(`inputs_hash` 동일)으로 두 번 실행했을 때 에이전트 강도 차이로 인상 확률이 38% → 50%로 달라졌다. 다음 스냅샷부터는 에이전트를 k회(예: 5회) 실행해 `strength` 중앙값을 쓰고 실행 간 편차를 함께 기록한다(tasks 4.1에 반영).
+    - _Requirements: 8.3, 13.3, 13.4_
+
+- [ ] 1. 착수 준비와 기존 프로토타입 인벤토리
+  - [ ] 1.1 securefin-ai-public 및 워크스페이스 기구축 모듈 인벤토리 작성
+    - 수행계획서 2-2 구현 항목(MCP 서버, 가드레일, `gate_eval.py`)과 루트에 기구축된 7대 aitestbed 클라이언트(`airbyte`, `elastic`, `n8n`, `sim`, `superset`, `appsmith`, `grafana`)를 대조해 "재사용 / 수정 / 신규" 표를 만든다.
+    - 기존 테스트 전체를 실행해 현재 통과 상태를 기록한다.
+    - _Requirements: 전체_
+  - [x] 1.1a [Must · 7대 지원도구 통합] aitestbed 7대 개발지원도구 부트스트랩 검증 및 비차단(Non-blocking) 어댑터 연결
+    - **완료(2026-11-25)**: `macro/integrations.py`(`call`·`health`) + `tests/test_macro_integrations.py`. 래퍼는 `macro/integrations/` 폴더 대신 단일 모듈로 뒀다(도구별 코드가 아직 없어 폴더가 불필요).
+    - **진단에서 드러난 계획과의 차이**(상세: `docs/macro/README.md`): ① Airbyte는 서버 미가동·토큰 만료라 실제로는 사용 불가(진단 스크립트는 "정상"으로 표시) → 수집은 Python 직접 수집이 기본 경로다. ② n8n·Superset·Grafana·Appsmith 클라이언트는 조회 기능만 있어, 워크플로우·대시보드·백오피스는 각 도구 화면에서 만들거나 쓰기 코드를 추가해야 한다. ③ Elasticsearch 클라이언트에 색인 기능이 없어 Dual-Write(`5.2`, `11.3`) 전에 추가가 필요하다. ④ 원격 Superset·Grafana는 NCP의 SQLite 파일을 읽을 수 없으므로 `7.4a`·`11.4n` 전에 데이터 소스 경로(예: Elasticsearch 색인 또는 읽기 전용 API)를 정해야 한다. ⑤ `elk.aitestbed.kr` 연결은 TLS 인증서 검증이 꺼져 있어, 감사 로그를 보내기 전에 켜야 한다. ⑥ n8n Webhook이 NCP 파이프라인을 깨울 때는 공유 시크릿 검증이 필요하다(무인증이면 누구나 LLM 비용을 유발).
+    - `python scripts/verify_all_tools.py`로 7대 도구 연결·인증·로컬 ES 데몬(`local_es_server.py`) 자가복구를 검증하고, `macro/integrations/` 아래에 7대 클라이언트 비차단 래퍼(개별 도구 점검·토큰 만료 시 코어 파이프라인 중단 없이 내장 폴백 동작)와 단위 테스트를 구축한다.
+    - _Requirements: 36.1~36.8_
+  - [x] 1.2 Macro Intelligence 모듈 골격과 설정 분리
+    - **완료(2026-11-25)**: `macro/` 패키지 구성, `macro/.env.example`, `macro/requirements.txt`. 설정은 환경변수와 `catalog.yaml`로 분리.
+    - `macro/` 패키지(`ingest`, `analytics`, `agents`, `forecast`, `report`, `backtest`)를 만들고 모델 ID·스케줄·임계값을 설정 파일로 뺀다. `.env.example`을 작성한다.
+    - _Requirements: 15.1_
+  - [x] 1.3 지표 카탈로그 v1 (BOK 대상)
+    - **완료(2026-11-25)**: `macro/catalog.yaml`(55개, 활성 51) + `macro/catalog.py` 검증. 실제 조회로 51개 확보 확인(`docs/macro/data.md`).</div>
+<div class="doc" id="d3">{
+  "name": "spec-reviewer",
+  "description": "계획서(spec) 보강점 검토 전담. 참고 자료를 읽고 계획서와 대조해 미반영 항목을 뽑는 읽기 전용 작업용. 저비용 모델 + medium effort로 수집·대조 단계 비용을 아낀다. 판단·반영·설계 작문은 이 에이전트가 아니라 기본(고성능) 에이전트에서 한다.",
+  "tools": [
+    "read",
+    "web"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_write",
+        "match": "**",
+        <span class="hl">"effect": "deny"</span>
+      },
+      {
+        "capability": "shell",
+        "match": "**",
+        <span class="hl">"effect": "deny"</span>
+      },
+      {
+        "capability": "fs_read",
+        "match": "**",
+        "effect": "allow"
+      }
+    ]
+  }
+}</div>
+</div></div></div>
+<script>
+const seq=[[0,0],[4500,2],[8800,3]];
+seq.forEach(([t,i])=>setTimeout(()=>{document.querySelectorAll('.doc').forEach(d=>d.classList.remove('on'));document.getElementById('d'+i).classList.add('on');document.querySelectorAll('.tree div').forEach(d=>d.classList.remove('on'));document.getElementById('t'+i).classList.add('on');},t));
+let y=0;setInterval(()=>{const d=document.querySelector('.doc.on');if(d&&d.id!=='d3'){d.scrollTop=0;y+=0.6;d.style.transform='translateY('+(-y)+'px)'}},16);
+setTimeout(()=>{y=0;document.querySelectorAll('.doc').forEach(d=>d.style.transform='')},4500);
+setTimeout(()=>{y=0;document.querySelectorAll('.doc').forEach(d=>d.style.transform='')},8800);
+</script></body></html>

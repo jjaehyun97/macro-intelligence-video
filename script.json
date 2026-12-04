@@ -1,0 +1,13 @@
+[
+ {"id":"s01_title","text":"Every rate decision by a central bank moves your mortgage, your savings, even your job. But most forecasts are a black box. This is Macro Intelligence: an AI macro and rate outlook, built spec-first with Kiro."},
+ {"id":"s02_dashboard","text":"It forecasts the Bank of Korea's next decision as probabilities: cut, hold, or hike, from real data collected every day. Right now the model puts a hike at seventy-three percent, and every number on screen shows its source and date."},
+ {"id":"s03_evidence","text":"The core rule is simple. The language model judges, but it never invents numbers. Six specialist agents read indicators and news, and output only a direction and a strength. A deterministic ordinal logit model in Python turns those signals into probabilities, and each run is sealed with a hash, so it cannot be quietly edited later."},
+ {"id":"s04_scenarios","text":"From there, it builds Base, Hawkish, Dovish and Crisis scenarios, and shows how each one could ripple through stocks, crypto and commodities."},
+ {"id":"s05_people","text":"It also turns the macro picture into something personal: a policy diagnosis, which occupations gain or lose, and which household borrowing habits to avoid."},
+ {"id":"s06_simulator","text":"The loan simulator converts those probabilities into a twelve month interest bill. It is fully deterministic, and it runs locally in your browser."},
+ {"id":"s07_ask","text":"Or just ask. Answers are grounded in the day's model output, and any answer with a number comes with evidence cards. No investment advice, by design."},
+ {"id":"s08_track","text":"Trust has to be earned. The model is backtested on about forty-eight past rate meetings, scored with ranked probability and Brier skill scores, and live forecasts are frozen before each decision."},
+ {"id":"s09_kiro","text":"We built it spec-first in Kiro. Requirements, design and tasks documents drove the whole plan, and a custom read-only spec reviewer agent checked the specs against mentor feedback, before a single line of the engine was written."},
+ {"id":"s10_repos","text":"The work lives in three repositories. Plan holds the Kiro specs and documentation. Core is the Python forecasting engine and A.P.I. And demo is the React web app, deployed on Vercel."},
+ {"id":"s11_outro","text":"Macro Intelligence. Probabilities you can check. Try it live at macro intelligence demo dot vercel dot app."}
+]

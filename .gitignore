@@ -1,0 +1,6 @@
+node_modules/
+raw/
+seg/
+chk/
+shots/
+*.mp4
